@@ -1,0 +1,58 @@
+
+{% extends "layout.html" %}
+
+{% block content %}
+
+<article class="post-card">
+
+    <img class="author-avatar"
+         src="{{post.author.image_path}}"
+         alt="{{post.author.username}}">
+
+    <div class="post-body">
+
+        <!-- Author and Date -->
+        <div class="post-meta">
+            <span class="author-name">
+                {{ post.author.username }}
+            </span>
+
+            <span class="post-date">
+                {{ post.date_posted.strftime('%B %d, %Y') }}
+            </span>
+        </div>
+
+        <!-- Post Title -->
+        <h2 class="post-title">
+            {{ post.title }}
+        </h2>
+
+        <!-- Post Content -->
+        <p class="post-content">
+            {{ post.content }}
+        </p>
+
+        <!-- Post Actions -->
+        <div class="post-actions">
+
+            <a href="/posts/{{ post.id }}/edit"
+               class="btn-edit">
+                Edit Post
+            </a>
+
+            <form action="/posts/{{ post.id }}/delete"
+                  method="post">
+
+                <button type="submit" class="btn-delete">
+                    Delete Post
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</article>
+
+{% endblock %}

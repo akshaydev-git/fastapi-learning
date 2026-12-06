@@ -1,0 +1,28 @@
+
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="error-card">
+
+    <div class="error-icon">!</div>
+
+    <h1 class="error-code">
+        {{ status_code }}
+    </h1>
+
+    <h2 class="error-title">
+        {{ error_title }}
+    </h2>
+
+    <p class="error-message">
+        {{ detail }}
+    </p>
+
+    <a href="/" class="btn-home">
+        Back to Home
+    </a>
+
+</div>
+
+{% endblock %}

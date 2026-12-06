@@ -1,0 +1,42 @@
+
+{% extends "layout.html" %}
+
+{% block content %}
+
+    {% for post in posts %}
+
+        <article class="post-card">
+
+            <img class="author-avatar"
+                 src="{{ post.author.image_path}}"
+                 alt="{{post.author.username}}">
+
+            <div class="post-body">
+
+                <div class="post-meta">
+                    <!-- <a href="{{url_for("user_posts_page",user_id=post.author.username)}}"><span class="author-name">
+                        {{ post.author.username }}
+                    </span></a> -->
+
+                    <span class="post-date">
+                        {{ post.date_posted.strftime('%B %d, %Y') }}
+                    </span>
+                </div>
+
+                <h2 class="post-title">
+                    <a href="/posts/{{ post.id }}">
+                        {{ post.title }}
+                    </a>
+                </h2>
+
+                <p class="post-content">
+                    {{ post.content }}
+                </p>
+
+            </div>
+
+        </article>
+
+    {% endfor %}
+
+{% endblock %}
